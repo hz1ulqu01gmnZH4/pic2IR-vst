@@ -1,0 +1,285 @@
+# pic2IR-VST .gitignore
+
+# ============================================
+# Large Dataset Files (Do Not Commit!)
+# ============================================
+# SoundSpaces repository and data
+sound-spaces/
+data/
+*.tar.xz
+*.tar.gz
+
+# Matterport3D and Replica scene files
+scene_datasets/
+mp3d/
+replica/
+
+# ============================================
+# Generated Outputs (Reproducible)
+# ============================================
+# Pilot outputs
+pilot_output/
+sample_images/
+
+# Model checkpoints and outputs
+models/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Generated impulse responses
+outputs/
+generated_ir.wav
+*.wav
+
+# Numpy arrays (depth maps, etc.)
+*.npy
+*.npz
+
+# Visualizations (can be regenerated)
+rir_visualization.png
+depth_only.png
+
+# ============================================
+# Virtual Environments
+# ============================================
+venv/
+venv_*/
+.venv/
+env/
+ENV/
+.virtualenv/
+
+# ============================================
+# Python
+# ============================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+
+# PEP 582
+__pypackages__/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# ============================================
+# IDEs and Editors
+# ============================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ============================================
+# Operating System
+# ============================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.Trash-*
+.nfs*
+
+# ============================================
+# Cache Files
+# ============================================
+cache/
+*.cache
+*.sqlite
+scholar_cache.sqlite
+
+# PyTorch cache
+.cache/
+torch_cache/
+
+# Hugging Face cache
+.huggingface/
+
+# Download cache
+downloads/
+
+# ============================================
+# Logs
+# ============================================
+*.log
+logs/
+*.out
+*.err
+
+# TensorBoard
+runs/
+tensorboard/
+
+# WandB
+wandb/
+
+# ============================================
+# Temporary Files
+# ============================================
+tmp/
+temp/
+*.tmp
+
+# ============================================
+# Audio/Media (Large Files)
+# ============================================
+# Only ignore generated audio, keep example files
+# generated_*.wav already covered above
+# *.wav  # Uncomment if you want to ignore ALL wav files
+
+# ============================================
+# Documentation Builds
+# ============================================
+docs/_build/
+site/
+
+# ============================================
+# Project Specific
+# ============================================
+# Keep setup scripts, but ignore downloaded dependencies
+# setup_*.sh files are kept
+
+# Downloaded papers/PDFs (optional - uncomment if large)
+# pdfs/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# ============================================
+# Notes for Developers
+# ============================================
+# To download datasets, run:
+#   ./download_replica_data.sh (no approval needed)
+#   OR ./download_soundspaces_data.sh (after Matterport3D approval)
+#
+# To recreate virtual environment:
+#   uv venv && source .venv/bin/activate
+#   uv pip install torch torchvision matplotlib soundfile opencv-python
+#
+# To regenerate pilot outputs:
+#   python create_test_image.py
+#   python pilot_baseline_hunyuan.py --test-suite
